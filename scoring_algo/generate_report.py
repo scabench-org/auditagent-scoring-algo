@@ -2,7 +2,7 @@
 # generate_report.py
 # Usage examples:
 #   python generate_report.py --benchmarks ../external-benchmark/benchmarks --out REPORT.md
-#   python generate_report.py --benchmarks ./benchmarks --scan-root ../external-benchmark/auditagent --out REPORT.md
+#   python generate_report.py --benchmarks ./benchmarks --scan-root ../external-benchmark/ai_scan_results --out REPORT.md
 # Notes:
 # - If --scan-root is provided and <scan-root>/<repo>_results.json exists, we will use its length for scanFindings.
 # - If not provided (or file missing), scanFindings is derived as matched + partial + fp + qaFindings so that adjustedScanFindings = matched + partial + fp (same effect as the UI).
@@ -393,7 +393,7 @@ def main():
         "--scan-root",
         type=Path,
         default=None,
-        help="Optional path to original scan results (e.g., auditagent/ or baseline/)",
+        help="Optional path to original scan results (e.g., ai_scan_results/)",
     )
     parser.add_argument(
         "--out", type=Path, default=Path("REPORT.md"), help="Output Markdown file path"

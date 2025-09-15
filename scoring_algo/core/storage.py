@@ -144,10 +144,10 @@ def read_scan_results(repository: str, data_root: Path, scan_source: str) -> Lis
     data = json.loads(path.read_text(encoding="utf-8"))
     items: List[Dict[str, Any]]
     if isinstance(data, list):
-        # e.g., auditagent exporting a plain array of finding objects
+        # e.g., if the scan results are a plain array of finding objects
         items = data
     elif isinstance(data, dict):
-        # e.g., baseline shape { project, findings: [...] }
+        # e.g., if the scan results are a baseline shape { project, findings: [...] }
         if isinstance(data.get("findings"), list):
             items = []
             for f in data["findings"]:
